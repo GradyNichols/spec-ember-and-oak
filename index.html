@@ -63,20 +63,20 @@
               src="logo/Ember_and_oak_logo_transparent.png"
               onclick="loadPage('pages/home.html')"
               id="mainLogo"
-              alt="Kumo Logo"
-              class="logo md:pt-0 pt-2 cursor-pointer brightness-100 hover:opacity-80 transition-all duration-300 ease-out w-auto max-h-[71px] md:max-h-[71px] lg:max-h-[75px] object-contain"
+              alt="Logo"
+              class="logo md:pt-0 pt-2 cursor-pointer brightness-100 hover:opacity-80 transition-all duration-300 ease-out w-auto max-h-[71px] md:max-h-[73px] lg:max-h-[75px] object-contain"
             />
 
             <div
-              class="hidden md:block h-6 border-l border-[var(--tiny-nav-border-color)]"
+              class="hidden min-[800px]:block h-6 border-l border-[var(--tiny-nav-border-color)]"
             ></div>
 
             <div
-              class="nav-links hidden md:flex items-center lg:gap-6 gap-4 max-[814px]:gap-2 max-[809px]:gap-1 transition-all duration-400 text-base max-[800px]:ml-[-6.5px]"
+              class="nav-links hidden md:flex items-center lg:gap-6 gap-4 max-[870px]:gap-2 transition-all duration-400 text-base max-[860px]:text-sm max-[828px]:ml-[-13px] max-[780px]:ml-[-18px]"
             >
               <button
                 onclick="loadPage('pages/menu.html')"
-                class="cursor-pointer rounded-xs px-5 max-[840px]:px-4 max-[814px]:px-3.5 py-2"
+                class="cursor-pointer rounded-xs px-5 py-2 max-[870px]:px-4.5 max-[806px]:px-4"
                 id="menu-button"
               >
                 <span class="line-fix-single">Menu</span>
@@ -84,7 +84,7 @@
 
               <button
                 onclick="loadPage('pages/events.html')"
-                class="cursor-pointer rounded-xs px-5 max-[840px]:px-4 max-[814px]:px-3.5 py-2"
+                class="cursor-pointer rounded-xs px-5 py-2 max-[870px]:px-4.5 max-[806px]:px-4"
                 id="events-button"
               >
                 <span class="line-fix-single">Events</span>
@@ -92,7 +92,7 @@
 
               <button
                 onclick="loadPage('pages/contact.html')"
-                class="cursor-pointer rounded-xs px-5 max-[840px]:px-4 max-[814px]:px-3.5 py-2"
+                class="cursor-pointer rounded-xs px-5 py-2 max-[870px]:px-4.5 max-[806px]:px-4"
                 id="contact-button"
               >
                 <span class="line-fix-single">Contact</span>
@@ -105,7 +105,8 @@
             class="leading-normal hidden md:block brightness-100 mr-4 max-[855px]:px-4 md:px-6 py-2.5 md:py-3 lg:text-sm text-xs reservation-btn border border-[var(--navbar-color)] text-[var(--navbar-color)] transition-all duration-300 hover:bg-[var(--navbar-color)] hover:text-[var(--navbar-background)] hover:border-transparent tracking-[0.12em] uppercase font-medium"
             id="reservation-button"
           >
-            <span>Make a Reservation</span>
+            <span class="lg:hidden inline-block">Reserve a Table</span>
+            <span class="lg:inline-block hidden">Make a Reservation</span>
           </button>
 
           <button

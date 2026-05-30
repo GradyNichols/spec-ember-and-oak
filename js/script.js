@@ -11,19 +11,6 @@ window.addEventListener("load", function () {
   }, 5000);
 });
 
-document.querySelectorAll(".view-more-btn").forEach((btn) => {
-  btn.addEventListener("click", function () {
-    const extra = this.previousElementSibling.querySelector(".extra-text");
-    const ellipsis = this.previousElementSibling.querySelector(".ellipsis");
-
-    extra.classList.toggle("hidden");
-    ellipsis.classList.toggle("hidden");
-    this.textContent = extra.classList.contains("hidden")
-      ? "View More"
-      : "View Less";
-  });
-});
-
 function scrollToApps() {
   const element = document.getElementById("appetizers");
   element.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -214,7 +201,7 @@ function initMenuNav() {
     if (window.matchMedia("(max-width: 768px)").matches) {
       indicator.style.left = rect.left - parentRect.left - 31 + "px";
     } else {
-      indicator.style.left = rect.left - parentRect.left - 47 + "px";
+      indicator.style.left = rect.left - parentRect.left - 47.5 + "px";
     }
   }
 
@@ -224,7 +211,7 @@ function initMenuNav() {
       const section = document.getElementById(id);
 
       if (section) {
-        const offset = 131;
+        const offset = 144;
         const top = section.offsetTop - offset;
 
         window.scrollTo({
@@ -734,6 +721,19 @@ async function loadPage(pageUrl, pushState = true) {
 
     updateActiveButton();
     updateActiveButtonMobile();
+
+    document.querySelectorAll(".view-more-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const extra = this.previousElementSibling.querySelector(".extra-text");
+        const ellipsis = this.previousElementSibling.querySelector(".ellipsis");
+
+        extra.classList.toggle("hidden");
+        ellipsis.classList.toggle("hidden");
+        this.textContent = extra.classList.contains("hidden")
+          ? "View More"
+          : "View Less";
+      });
+    });
 
     const hash = window.location.hash;
 
