@@ -656,6 +656,21 @@ function initAnimations() {
   });
 }
 
+function viewMore() {
+  document.querySelectorAll(".view-more-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const extra = this.previousElementSibling.querySelector(".extra-text");
+      const ellipsis = this.previousElementSibling.querySelector(".ellipsis");
+
+      extra.classList.toggle("hidden");
+      ellipsis.classList.toggle("hidden");
+      this.textContent = extra.classList.contains("hidden")
+        ? "View More"
+        : "View Less";
+    });
+  });
+}
+
 async function loadPage(pageUrl, pushState = true) {
   if (pageUrl.startsWith("#")) {
     const el = document.querySelector(pageUrl);
@@ -719,21 +734,10 @@ async function loadPage(pageUrl, pushState = true) {
       }
     }
 
+    setTimeout(() => viewMore(), 5000);
+
     updateActiveButton();
     updateActiveButtonMobile();
-
-    document.querySelectorAll(".view-more-btn").forEach((btn) => {
-      btn.addEventListener("click", function () {
-        const extra = this.previousElementSibling.querySelector(".extra-text");
-        const ellipsis = this.previousElementSibling.querySelector(".ellipsis");
-
-        extra.classList.toggle("hidden");
-        ellipsis.classList.toggle("hidden");
-        this.textContent = extra.classList.contains("hidden")
-          ? "View More"
-          : "View Less";
-      });
-    });
 
     const hash = window.location.hash;
 
@@ -763,6 +767,7 @@ window.addEventListener("popstate", function (e) {
   }
   updateActiveButton();
   updateActiveButtonMobile();
+  viewMore();
 });
 
 document.addEventListener("DOMContentLoaded", function () {
