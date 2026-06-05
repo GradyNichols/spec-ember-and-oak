@@ -704,7 +704,7 @@ async function loadPage(pageUrl, pushState = true) {
       currentPage === "home"
         ? "Home"
         : currentPage.charAt(0).toUpperCase() + currentPage.slice(1);
-    document.title = `${pageName} - Kumo`;
+    document.title = `${pageName} - Ember & Oak`;
 
     if (pushState) {
       window.history.pushState(

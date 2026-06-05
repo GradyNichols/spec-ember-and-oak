@@ -1,3 +1,3 @@
-# spec-kumo
+# spec-ember-and-oak
 
-Modern Japanese ramen restaurant located in Los Angeles, CA.
+Modern American BBQ restaurant located in Austin, TX.
