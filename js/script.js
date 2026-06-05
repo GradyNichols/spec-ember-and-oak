@@ -656,19 +656,16 @@ function initAnimations() {
   });
 }
 
-function viewMore() {
-  document.querySelectorAll(".view-more-btn").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      const extra = this.previousElementSibling.querySelector(".extra-text");
-      const ellipsis = this.previousElementSibling.querySelector(".ellipsis");
+function thisViewMore(btn) {
+  const extra = btn.previousElementSibling.querySelector(".extra-text");
+  const ellipsis = btn.previousElementSibling.querySelector(".ellipsis");
 
-      extra.classList.toggle("hidden");
-      ellipsis.classList.toggle("hidden");
-      this.textContent = extra.classList.contains("hidden")
-        ? "View More"
-        : "View Less";
-    });
-  });
+  extra.classList.toggle("hidden");
+  ellipsis.classList.toggle("hidden");
+
+  btn.textContent = extra.classList.contains("hidden")
+    ? "View More"
+    : "View Less";
 }
 
 async function loadPage(pageUrl, pushState = true) {
@@ -734,7 +731,7 @@ async function loadPage(pageUrl, pushState = true) {
       }
     }
 
-    setTimeout(() => viewMore(), 5000);
+    // setTimeout(() => viewMore?.(), 5000);
 
     updateActiveButton();
     updateActiveButtonMobile();
@@ -767,7 +764,7 @@ window.addEventListener("popstate", function (e) {
   }
   updateActiveButton();
   updateActiveButtonMobile();
-  viewMore();
+  // viewMore();
 });
 
 document.addEventListener("DOMContentLoaded", function () {
